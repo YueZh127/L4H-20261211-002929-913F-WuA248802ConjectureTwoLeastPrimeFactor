@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $k$, let $a(k)$ be the least prime factor of $2^{2^k+2}+3$.",
+      "id": "sequence-definition",
+      "lean_fragment": "Nat.minFac (2 ^ (2 ^ (36 * n + 16) + 2) + 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every nonnegative integer $n$ satisfying $n \\not\\equiv 1 \\pmod{5}$",
+      "id": "progression-domain",
+      "lean_fragment": "∀ n : ℕ, n % 5 ≠ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(36n+16)=271.$$",
+      "id": "exact-factor",
+      "lean_fragment": "Nat.minFac (2 ^ (2 ^ (36 * n + 16) + 2) + 3) = 271",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ecb99fe2af2ec2bbb6bc8978089164137f98277e",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture asks for the exact least prime factor, two hundred seventy-one, at the indices obtained by multiplying a nonnegative integer by thirty-six and adding sixteen, with the residue class one modulo five excluded.",
+      "credit": "Chai Wah Wu proposed Conjecture 2 in his October 21, 2019 comments on OEIS entry A248802. Arkadiusz Wesolowski contributed the sequence entry in 2014.",
+      "motivation": "The sequence records the least prime factor of a number formed by two nested powers of two and fixed additions. The conjecture singles out a progression on which that factor is constant throughout four residue classes of the progression parameter.",
+      "statement": "For each nonnegative integer $k$, let $a(k)$ be the least prime factor of $2^{2^k+2}+3$. Prove that for every nonnegative integer $n$ satisfying $n \\not\\equiv 1 \\pmod{5}$,\n\n$$a(36n+16)=271.$$",
+      "title": "Wu’s OEIS A248802 Conjecture 2 on the least prime factor"
+    },
+    "zh": {
+      "contribution": "猜想要求证明，将任一非负整数乘以三十六再加十六作为指标，在该参数除以五余数不为一的条件下，相应数列项恰为二百七十一。",
+      "credit": "Chai Wah Wu 于 2019 年 10 月 21 日在 OEIS 条目 A248802 的评论中提出第 2 猜想。Arkadiusz Wesolowski 于 2014 年贡献了这个数列条目。",
+      "motivation": "这个数列记录由两层二的幂与固定加数构成的整数的最小素因子。猜想指出，在一个等差指标序列中，参数属于四个指定的余数类时，最小素因子恒定。",
+      "statement": "对每个非负整数 $k$，令 $a(k)$ 为 $2^{2^k+2}+3$ 的最小素因子。证明对每个满足 $n \\not\\equiv 1 \\pmod{5}$ 的非负整数 $n$，\n\n$$a(36n+16)=271.$$",
+      "title": "Chai Wah Wu 关于最小素因子的 OEIS A248802 第 2 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-002929-913F-WuA248802ConjectureTwoLeastPrimeFactor",
+  "review_scope": {
+    "boundary_cases": "Parameter zero is included and gives index sixteen. Parameter one lies in the omitted residue class and gives index fifty-two.",
+    "correspondence": {
+      "conclusion": "At the index obtained by multiplying the parameter by thirty-six and adding sixteen, the least prime factor equals two hundred seventy-one.",
+      "correspondence": "The Lean target quantifies over natural numbers, guards the equality with the remainder condition, and expands the sequence definition at the indicated progression index.",
+      "definitions": "The sequence term is the least prime factor of the sum of three and a power of two whose exponent is two plus a power of two at the sequence index.",
+      "hypotheses": "The parameter ranges over all nonnegative integers with remainder other than one on division by five.",
+      "reviewer": "site-review-Y6mYt7aWcb43c4ZJZTot4kgMPv7vdMTxpDNnbgz31_w",
+      "scope": "The target covers the complete separately posed second conjecture in the original OEIS comment. The remaining numbered conjectures have their own statements and coordinates.",
+      "source_statement": "The complete source is Chai Wah Wu’s independently numbered Conjecture 2, read with the sequence definition and its zero-based indexing in OEIS A248802."
+    },
+    "dependencies": "The original sequence definition is the only source definition used. The target uses natural arithmetic and the Mathlib least prime factor function.",
+    "domains": "The index and parameter are natural numbers. For each allowed parameter the progression index is at least sixteen and the input to the least prime factor exceeds one.",
+    "nonvacuity": "The allowed residue classes are zero, two, three and four modulo five. Zero already provides an admissible parameter for the full equality.",
+    "preparer": "site-publication-ecb99fe2af2ec2bbb6bc8978089164137f98277e",
+    "reviewer": "site-review-Y6mYt7aWcb43c4ZJZTot4kgMPv7vdMTxpDNnbgz31_w",
+    "source_sha256": "f6ab6b3066adf8a83f01d1baeaf693e51d6efdaf2d240d18fe5bf1633885c45c",
+    "target_digest": "fb3f0bacdefe0eeefd4b363a2d12f93b93dbe5f4b6999159ffaa40360ea52c63"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "OEIS entry A248802. Conjecture 2 in Chai Wah Wu’s October 21, 2019 comments.",
+    "path": "README.md",
+    "prior_credit": "Chai Wah Wu posed the conjecture in 2019. Arkadiusz Wesolowski contributed the sequence entry in 2014.",
+    "revision": "ecb99fe2af2ec2bbb6bc8978089164137f98277e",
+    "sha256": "f6ab6b3066adf8a83f01d1baeaf693e51d6efdaf2d240d18fe5bf1633885c45c"
+  },
+  "source_digest": "f6ab6b3066adf8a83f01d1baeaf693e51d6efdaf2d240d18fe5bf1633885c45c",
+  "sources": {
+    "README.md": {
+      "sha256": "f6ab6b3066adf8a83f01d1baeaf693e51d6efdaf2d240d18fe5bf1633885c45c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, n % 5 ≠ 1 →\n    Nat.minFac (2 ^ (2 ^ (36 * n + 16) + 2) + 3) = 271\n",
+    "state": "preparing",
+    "target_digest": "fb3f0bacdefe0eeefd4b363a2d12f93b93dbe5f4b6999159ffaa40360ea52c63"
+  },
+  "target_id": "proposition"
+}
