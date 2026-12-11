@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-002929-913F-WuA248802ConjectureTwoLeastPrimeFactor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $k$, let $a(k)$ be the least prime factor of $2^{2^k+2}+3$. Prove that for every nonnegative integer $n$ satisfying $n \\not\\equiv 1 \\pmod{5}$,\n\n$$a(36n+16)=271.$$",
+          "title": "Wu’s OEIS A248802 Conjecture 2 on the least prime factor",
+          "value": "The assertion identifies the least prime factor throughout four residue classes of the progression parameter. It calls for uniform divisibility by the specified prime and uniform exclusion of every smaller prime divisor on that domain."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $k$，令 $a(k)$ 为 $2^{2^k+2}+3$ 的最小素因子。证明对每个满足 $n \\not\\equiv 1 \\pmod{5}$ 的非负整数 $n$，\n\n$$a(36n+16)=271.$$",
+          "title": "Chai Wah Wu 关于最小素因子的 OEIS A248802 第 2 猜想",
+          "value": "这个断言确定等差数列参数在四个余数类上取值时的最小素因子。它要求在整个指定范围内证明该素数的整除性，并排除每个更小的素因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "OEIS entry A248802. Conjecture 2 in Chai Wah Wu’s October 21, 2019 comments.",
+        "path": "README.md",
+        "prior_credit": "Chai Wah Wu posed the conjecture in 2019. Arkadiusz Wesolowski contributed the sequence entry in 2014.",
+        "revision": "ecb99fe2af2ec2bbb6bc8978089164137f98277e",
+        "sha256": "f6ab6b3066adf8a83f01d1baeaf693e51d6efdaf2d240d18fe5bf1633885c45c"
+      },
+      "state": "preparing",
+      "target_digest": "fb3f0bacdefe0eeefd4b363a2d12f93b93dbe5f4b6999159ffaa40360ea52c63"
+    }
+  }
 }
