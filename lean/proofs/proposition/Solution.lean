@@ -84,11 +84,11 @@ private theorem avoids (d t n : ℕ) (ht : 0 < t)
   rw [orbit_reduce d t n ht period]
   exact check ⟨n % t, Nat.mod_lt n ht⟩
 
-set_option maxRecDepth 100000 in
 private theorem avoids67 (n : ℕ) (hn : n % 5 ≠ 1) :
     (orbit 67 n * 4 + 3) % 67 ≠ 0 := by
-  rw [orbit_reduce 67 5 n (by decide) (by decide)]
-  have check : ∀ r : Fin 5, r.val ≠ 1 → (orbit 67 r * 4 + 3) % 67 ≠ 0 := by decide
+  rw [orbit_reduce 67 5 n (by decide) (by decide +kernel)]
+  have check : ∀ r : Fin 5, r.val ≠ 1 → (orbit 67 r * 4 + 3) % 67 ≠ 0 := by
+    decide +kernel
   exact check ⟨n % 5, Nat.mod_lt n (by decide)⟩ hn
 
 /-- A period of the initial modular squaring residue for each prime below 271. -/
@@ -104,14 +104,12 @@ private def periodFor : ℕ → ℕ
   | 263 => 65
   | _ => 1
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
 private theorem primeCertificate :
     ∀ p : Fin 271, p.val.Prime → p.val ≠ 67 →
       0 < periodFor p.val ∧
       orbit p.val (periodFor p.val) = orbit p.val 0 ∧
       (∀ r : Fin (periodFor p.val), (orbit p.val r * 4 + 3) % p.val ≠ 0) := by
-  decide
+  decide +kernel
 
 private theorem avoidsSmallPrime (p n : ℕ) (hp : p.Prime) (hsmall : p < 271)
     (hn : n % 5 ≠ 1) : (orbit p n * 4 + 3) % p ≠ 0 := by
