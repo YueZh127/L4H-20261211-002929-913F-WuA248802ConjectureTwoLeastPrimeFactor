@@ -24,6 +24,30 @@
           "value": "这个断言确定等差数列参数在四个余数类上取值时的最小素因子。它要求在整个指定范围内证明该素数的整除性，并排除每个更小的素因子。"
         }
       },
+      "review": {
+        "boundary_cases": "Parameter zero is included and gives index sixteen. Parameter one lies in the omitted residue class and gives index fifty-two.",
+        "correspondence": {
+          "conclusion": "At the index obtained by multiplying the parameter by thirty-six and adding sixteen, the least prime factor equals two hundred seventy-one.",
+          "correspondence": "The Lean target quantifies over natural numbers, guards the equality with the remainder condition, and expands the sequence definition at the indicated progression index.",
+          "definitions": "The sequence term is the least prime factor of the sum of three and a power of two whose exponent is two plus a power of two at the sequence index.",
+          "hypotheses": "The parameter ranges over all nonnegative integers with remainder other than one on division by five.",
+          "reviewer": "site-review-Y6mYt7aWcb43c4ZJZTot4kgMPv7vdMTxpDNnbgz31_w",
+          "scope": "The target covers the complete separately posed second conjecture in the original OEIS comment. The remaining numbered conjectures have their own statements and coordinates.",
+          "source_statement": "The complete source is Chai Wah Wu’s independently numbered Conjecture 2, read with the sequence definition and its zero-based indexing in OEIS A248802."
+        },
+        "dependencies": "The original sequence definition is the only source definition used. The target uses natural arithmetic and the Mathlib least prime factor function.",
+        "domains": "The index and parameter are natural numbers. For each allowed parameter the progression index is at least sixteen and the input to the least prime factor exceeds one.",
+        "evidence": {
+          "audit_sha256": "1ad045bd424136da07da34ae5b8f6782263d3658c49c65b04f517dab39741899",
+          "owner_pull_request": 1,
+          "proposal_sha256": "169a9325b72e5f27f4a483d0a3f8b879aef9b51c1b704e4bfa26d77682b8b9f5"
+        },
+        "nonvacuity": "The allowed residue classes are zero, two, three and four modulo five. Zero already provides an admissible parameter for the full equality.",
+        "preparer": "site-publication-ecb99fe2af2ec2bbb6bc8978089164137f98277e",
+        "reviewer": "site-review-Y6mYt7aWcb43c4ZJZTot4kgMPv7vdMTxpDNnbgz31_w",
+        "source_sha256": "f6ab6b3066adf8a83f01d1baeaf693e51d6efdaf2d240d18fe5bf1633885c45c",
+        "target_digest": "fb3f0bacdefe0eeefd4b363a2d12f93b93dbe5f4b6999159ffaa40360ea52c63"
+      },
       "source": {
         "authors": [
           "Chai Wah Wu"
@@ -34,7 +58,7 @@
         "revision": "ecb99fe2af2ec2bbb6bc8978089164137f98277e",
         "sha256": "f6ab6b3066adf8a83f01d1baeaf693e51d6efdaf2d240d18fe5bf1633885c45c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fb3f0bacdefe0eeefd4b363a2d12f93b93dbe5f4b6999159ffaa40360ea52c63"
     }
   }
