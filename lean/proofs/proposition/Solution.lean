@@ -22,7 +22,10 @@ private theorem squareIter_add (d i j x : ℕ) :
     squareIter d (i + j) x = squareIter d j (squareIter d i x) := by
   induction j with
   | zero => simp [squareIter, squareIter_mod]
-  | succ j ih => simp only [Nat.add_succ, squareIter, ih]
+  | succ j ih =>
+    change (squareIter d (i + j) x * squareIter d (i + j) x) % d =
+      (squareIter d j (squareIter d i x) * squareIter d j (squareIter d i x)) % d
+    rw [ih]
 
 private theorem squareIter_eq (d k x : ℕ) :
     squareIter d k x = x ^ (2 ^ k) % d := by
@@ -103,29 +106,35 @@ private def periodFor : ℕ → ℕ
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
+private theorem primeCertificate :
+    ∀ p : Fin 271, p.val.Prime → p.val ≠ 67 →
+      0 < periodFor p.val ∧
+      orbit p.val (periodFor p.val) = orbit p.val 0 ∧
+      (∀ r : Fin (periodFor p.val), (orbit p.val r * 4 + 3) % p.val ≠ 0) := by
+  decide
+
 private theorem avoidsSmallPrime (p n : ℕ) (hp : p.Prime) (hsmall : p < 271)
     (hn : n % 5 ≠ 1) : (orbit p n * 4 + 3) % p ≠ 0 := by
-  have hp2 := hp.two_le
-  interval_cases p <;> norm_num at hp
-  all_goals
-    first
-    | exact avoids67 n hn
-    | refine avoids _ (periodFor _) n ?_ ?_ ?_ <;> decide
+  by_cases h67 : p = 67
+  · subst p
+    exact avoids67 n hn
+  · obtain ⟨hpos, period, check⟩ := primeCertificate ⟨p, hsmall⟩ hp h67
+    exact avoids p (periodFor p) n hpos period check
 
 private theorem divisible271 (n : ℕ) :
     271 ∣ 2 ^ (2 ^ (36 * n + 16) + 2) + 3 := by
   apply Nat.dvd_of_mod_eq_zero
-  rw [residue_eq, orbit_reduce 271 1 n (by decide) (by decide)] <;>
-    simp only [Nat.mod_one] <;> decide
+  rw [residue_eq, orbit_reduce 271 1 n (by decide) (by decide)]
+  simp only [Nat.mod_one]
+  decide
 
 theorem wishpool_solution : wishpool_target_prop := by
   unfold wishpool_target_prop
   intro n hn
   let N := 2 ^ (2 ^ (36 * n + 16) + 2) + 3
   change N.minFac = 271
-  have hN : N ≠ 1 := by
-    dsimp [N]
-    omega
+  have hN : N ≠ 1 :=
+    Nat.ne_of_gt (lt_of_lt_of_le (by decide : 1 < 3) (Nat.le_add_left 3 _))
   have hp : N.minFac.Prime := Nat.minFac_prime hN
   have hdvd : N.minFac ∣ N := Nat.minFac_dvd N
   have hle : N.minFac ≤ 271 := Nat.minFac_le_of_dvd (by decide) (divisible271 n)
